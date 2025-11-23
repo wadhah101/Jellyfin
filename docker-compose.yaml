@@ -1,0 +1,28 @@
+services:
+  jellyfin:
+    image: jellyfin/jellyfin:unstable
+
+    # hardocded for now
+    user: 1000:1000
+    environment:
+      - JELLYFIN_CACHE_DIR=/cache
+      - PUID=1000
+      - PGID=1000
+    group_add:
+      - '989' # Change this to match your "render" host group id and remove this comment
+    devices:
+      - /dev/dri:/dev/dri
+    ports:
+      - 8096:8096/tcp
+      - 7359:7359/udp
+    volumes:
+    
+      - ${HOME}/.config/Jellyfin:/config
+      - ${HOME}/.cache/Jellyfin:/cache
+      - ${HOME}/Videos/Jellyfin:/media
+
+    restart: 'unless-stopped'
+    extra_hosts:
+      - 'host.docker.internal:host-gateway'
+    
+  
